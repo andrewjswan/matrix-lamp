@@ -82,9 +82,7 @@ void MatrixLamp::add_icon(MatrixLamp_Icon *icon) {
 }
 #endif  // #if defined(MATRIX_LAMP_USE_DISPLAY)
 
-void MatrixLamp::set_intensity(number::Number *intensity) {
-  this->intensity = intensity;
-}  // set_intensity()
+void MatrixLamp::set_intensity(number::Number *intensity) { this->intensity = intensity; }  // set_intensity()
 
 void MatrixLamp::set_scale(number::Number *scale) { this->scale = scale; }  // set_scale()
 
