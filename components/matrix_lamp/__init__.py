@@ -4,6 +4,7 @@ import io
 import json
 import logging
 from pathlib import Path
+from typing import Any
 from urllib.parse import urlparse
 
 import esphome.codegen as cg
@@ -120,12 +121,12 @@ MATRIX_LAMP_SCHEMA = cv.Schema(
 )
 
 
-def _validate_display_icons(config):
-  # Require at least one icon when display mode is enabled.
-  if CONF_DISPLAY in config and CONF_ICONS not in config:
-    msg = f"'{CONF_ICONS}' is required when '{CONF_DISPLAY}' is configured"
-    raise cv.Invalid(msg)
-  return config
+def _validate_display_icons(config: dict[str, Any]) -> dict[str, Any]:
+    # Require at least one icon when display mode is enabled.
+    if CONF_DISPLAY in config and CONF_ICONS not in config:
+        msg = f"'{CONF_ICONS}' is required when '{CONF_DISPLAY}' is configured"
+        raise cv.Invalid(msg)
+    return config
 
 
 CONFIG_SCHEMA = cv.All(MATRIX_LAMP_SCHEMA, _validate_display_icons)
