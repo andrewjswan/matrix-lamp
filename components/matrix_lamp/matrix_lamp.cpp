@@ -328,9 +328,9 @@ void MatrixLamp::ShowFrame(uint8_t CurrentMode, esphome::Color current_color, li
 }
 
 #if defined(MATRIX_LAMP_USE_DISPLAY)
-uint8_t MatrixLamp::find_icon(std::string name) {
+uint8_t MatrixLamp::find_icon(const std::string &name) {
   for (uint8_t i = 0; i < this->icon_count; i++) {
-    if (strcmp(this->icons[i]->name.c_str(), name.c_str()) == 0) {
+    if (this->icons[i]->name == name) {
       ESP_LOGD(TAG, "Icon: %s found id: %d", name.c_str(), i);
       return i;
     }
