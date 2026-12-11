@@ -9,6 +9,7 @@ categories:
   - title: ❗️ Breaking Changes
     labels:
       - breaking
+      - breaking changes
   - title: 🚀 Features
     labels:
       - feature
@@ -25,6 +26,7 @@ categories:
       - fix
       - bug
       - bugfix
+      - critical
   - title: 🧰 Maintenance
     labels:
       - chore
