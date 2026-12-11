@@ -11,7 +11,7 @@
 #include "esphome/components/api/custom_api_device.h"
 #endif
 #include "esphome/components/light/addressable_light.h"
-#include "esphome/components/template/number/template_number.h"
+#include "esphome/components/number/number.h"
 
 namespace esphome::matrix_lamp {
 
@@ -42,9 +42,9 @@ class MatrixLamp final : public Component {
   void dump_config() override;
   void on_shutdown() override;
 
-  void set_intensity(template_::TemplateNumber *intensity);
-  void set_scale(template_::TemplateNumber *scale);
-  void set_speed(template_::TemplateNumber *speed);
+  void set_intensity(number::Number *intensity);
+  void set_scale(number::Number *scale);
+  void set_speed(number::Number *speed);
 
   // Reset the current effect, for example when changing the lamp state.
   void reset_current_effect();
@@ -139,9 +139,9 @@ class MatrixLamp final : public Component {
 #endif
 #endif  // #if defined(MATRIX_LAMP_USE_DISPLAY)
 
-  esphome::template_::TemplateNumber *intensity{nullptr};
-  esphome::template_::TemplateNumber *scale{nullptr};
-  esphome::template_::TemplateNumber *speed{nullptr};
+  esphome::number::Number *intensity{nullptr};
+  esphome::number::Number *scale{nullptr};
+  esphome::number::Number *speed{nullptr};
 
 #if defined(MATRIX_LAMP_TRIGGERS)
   std::vector<MatrixLampEffectStartTrigger *> on_effect_start_triggers_;

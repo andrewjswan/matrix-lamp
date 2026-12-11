@@ -11,11 +11,10 @@ import esphome.components.image as esp_image
 import esphome.config_validation as cv
 import requests
 from esphome import automation, core
-from esphome.components import display
+from esphome.components import display, number
 from esphome.components.image import CONF_CHROMA_KEY, IMAGE_TYPE
 from esphome.components.light.effects import register_addressable_effect
 from esphome.components.light.types import AddressableLightEffect
-from esphome.components.template.number import TemplateNumber
 from esphome.const import (
     CONF_DISPLAY,
     CONF_FILE,
@@ -65,7 +64,8 @@ CODEOWNERS = ["@andrewjswan"]
 
 DEPENDENCIES = ["fastled_helper", "light"]
 
-AUTO_LOAD = ["animation", "display", "image"]
+AUTO_LOAD = ["animation", "display", "image", "number"]
+
 
 logging.info("Load Matrix Lamp component https://github.com/andrewjswan/matrix-lamp")
 logging.info("If you like the Matrix Lamp, you can support it with a star ⭐ on GitHub.")
@@ -89,9 +89,9 @@ MATRIX_LAMP_SCHEMA = cv.Schema(
         cv.Optional(CONF_RANDOM, default=False): cv.templatable(cv.boolean),
         cv.Optional(CONF_ORIENTATION): cv.templatable(cv.int_range(min=0, max=7)),
         cv.Optional(CONF_MATRIX_TYPE): cv.templatable(cv.int_range(min=0, max=1)),
-        cv.Optional(CONF_INTENSITY_ID): cv.use_id(TemplateNumber),
-        cv.Optional(CONF_SCALE_ID): cv.use_id(TemplateNumber),
-        cv.Optional(CONF_SPEED_ID): cv.use_id(TemplateNumber),
+        cv.Optional(CONF_INTENSITY_ID): cv.use_id(number.Number),
+        cv.Optional(CONF_SCALE_ID): cv.use_id(number.Number),
+        cv.Optional(CONF_SPEED_ID): cv.use_id(number.Number),
         cv.Optional(CONF_BITMAP, default=False): cv.boolean,
         cv.Optional(CONF_ICONS): cv.All(
             cv.ensure_list(
