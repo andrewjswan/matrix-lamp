@@ -82,13 +82,13 @@ void MatrixLamp::add_icon(MatrixLamp_Icon *icon) {
 }
 #endif  // #if defined(MATRIX_LAMP_USE_DISPLAY)
 
-void MatrixLamp::set_intensity(template_::TemplateNumber *intensity) {
+void MatrixLamp::set_intensity(number::Number *intensity) {
   this->intensity = intensity;
 }  // set_intensity()
 
-void MatrixLamp::set_scale(template_::TemplateNumber *scale) { this->scale = scale; }  // set_scale()
+void MatrixLamp::set_scale(number::Number *scale) { this->scale = scale; }  // set_scale()
 
-void MatrixLamp::set_speed(template_::TemplateNumber *speed) { this->speed = speed; }  // set_speed()
+void MatrixLamp::set_speed(number::Number *speed) { this->speed = speed; }  // set_speed()
 
 void MatrixLamp::reset_current_effect() { currentMode = MODE_AMOUNT; }  // reset_current_effect()
 
