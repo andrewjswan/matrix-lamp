@@ -14,6 +14,12 @@ categories:
       - feature
       - enhancement
       - effect
+  - title: 🪩 Matrix Lamp
+    labels:
+      - matrix-lamp
+  - title: 🧩 Matrix Lamp Component
+    labels:
+      - component
   - title: 🐛 Bug Fixes
     labels:
       - fix
