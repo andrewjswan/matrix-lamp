@@ -156,8 +156,8 @@ class MatrixLamp_Icon {
 
  public:
   MatrixLamp_Icon(const uint8_t *data_start, uint32_t width, uint32_t height, uint32_t animation_frame_count,
-                  esphome::image::ImageType type, const std::string &icon_name, bool revers,
-                  uint16_t frame_duration, esphome::image::Transparency transparency);
+                  esphome::image::ImageType type, const std::string &icon_name, bool revers, uint16_t frame_duration,
+                  esphome::image::Transparency transparency);
   ~MatrixLamp_Icon() {
     if (this->animation_ != nullptr)
       delete this->animation_;
