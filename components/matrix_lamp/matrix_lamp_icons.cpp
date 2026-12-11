@@ -7,9 +7,9 @@ namespace esphome::matrix_lamp {
 #if defined(MATRIX_LAMP_USE_DISPLAY)
 MatrixLamp_Icon::MatrixLamp_Icon(const uint8_t *data_start, uint32_t width, uint32_t height,
                                  uint32_t animation_frame_count, esphome::image::ImageType type,
-                                 const std::string &icon_name,
-                                 bool revers, uint16_t frame_duration, esphome::image::Transparency transparency)
-  : name(icon_name) {
+                                 const std::string &icon_name, bool revers, uint16_t frame_duration,
+                                 esphome::image::Transparency transparency)
+    : name(icon_name) {
   this->animation_ =
       new esphome::animation::Animation(data_start, width, height, animation_frame_count, type, transparency);
   this->reverse = revers;
