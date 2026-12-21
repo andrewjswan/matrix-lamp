@@ -4,14 +4,28 @@ substitutions:
   pin_leds: "GPIO3"
   color_correct_bright: "100%"
 
+wifi:
+  power_save_mode: none
+
 light:
   # Neopixel with Matrix Lamp
-  - platform: neopixelbus
+  - platform: esp32_rmt_led_strip
     id: neopixel_led
     icon: mdi:lava-lamp
-    type: ${type_leds}
+    rgb_order: ${type_leds}
     pin: ${pin_leds}
     num_leds: ${num_leds}
     name: NeoPixel
     color_correct: [$color_correct_bright, $color_correct_bright, $color_correct_bright]
-    variant: 800KBPS  # WS2812 (same as 800KBPS)
+    chipset: WS2812
+
+#   # Neopixel with Matrix Lamp
+#   - platform: neopixelbus
+#     id: neopixel_led
+#     icon: mdi:lava-lamp
+#     type: ${type_leds}
+#     pin: ${pin_leds}
+#     num_leds: ${num_leds}
+#     name: NeoPixel
+#     color_correct: [$color_correct_bright, $color_correct_bright, $color_correct_bright]
+#     variant: 800KBPS  # WS2812 (same as 800KBPS)
