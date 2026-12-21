@@ -7,51 +7,52 @@ exclude-contributors:
   - dependabot
 categories:
   - title: ❗️ Breaking Changes
-    labels:
-      - breaking
-      - breaking changes
+    semver-increment: major
+    when:
+      labels:
+        - breaking
+        - breaking changes
   - title: 🚀 Features
-    labels:
-      - feature
-      - enhancement
-      - effect
+    semver-increment: minor
+    when:
+      labels:
+        - feature
+        - enhancement
+        - effect
   - title: 🪩 Matrix Lamp
-    labels:
-      - matrix-lamp
+    when:
+      labels:
+        - matrix-lamp
   - title: 🧩 Matrix Lamp Component
-    labels:
-      - component
+    when:
+      labels:
+        - component
   - title: 🐛 Bug Fixes
-    labels:
-      - fix
-      - bug
-      - bugfix
-      - critical
+    when:
+      labels:
+        - fix
+        - bug
+        - bugfix
+        - critical
   - title: 🧰 Maintenance
-    labels:
-      - chore
-      - cosmetic
-      - dependencies
-      - documentation
-change-template: "- $TITLE @$AUTHOR ($URL)"
+    when:
+      labels:
+        - chore
+        - cosmetic
+        - dependencies
+        - documentation
+  - type: version-resolver
+    semver-increment: major
+    when:
+      label: major
+  - type: version-resolver
+    semver-increment: minor
+    when:
+      label: minor
+  - type: version-resolver
+    semver-increment: patch
+change-template: "- $CHANGE_TITLE $CHANGE_AUTHORS ($CHANGE_URL)"
 change-title-escapes: '\<*_&'  # You can add # and @ to disable mentions, and add ` to disable code blocks.
-version-resolver:
-  major:
-    labels:
-      - major
-      - breaking
-  minor:
-    labels:
-      - minor
-      - feature
-      - enhancement
-      - effect
-  patch:
-    labels:
-      - patch
-      - dependencies
-      - fix
-  default: patch
 template: |
   ## What's Changed
 
