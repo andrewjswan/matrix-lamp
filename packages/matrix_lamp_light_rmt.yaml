@@ -4,6 +4,9 @@ substitutions:
   pin_leds: "GPIO3"
   color_correct_bright: "100%"
 
+wifi:
+  power_save_mode: none
+
 light:
   # Neopixel with Matrix Lamp
   - platform: esp32_rmt_led_strip
